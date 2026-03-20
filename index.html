@@ -1,0 +1,621 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jyosika S - Environmental Scientist & Climate Policy Advocate</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dusty-grey: #CCCCD1;
+            --sphinx: #A79694;
+            --anchovy: #776E6A;
+            --phantom-mist: #4A4243;
+            --bokara-grey: #2D2627;
+            --raven: #0C0A0B;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dusty-grey);
+            color: var(--raven);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--raven) 0%, var(--bokara-grey) 100%);
+            color: var(--dusty-grey);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="1" height="1" fill="%23A79694" opacity="0.1"/></svg>');
+            background-size: 50px 50px;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+            color: var(--dusty-grey);
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: var(--sphinx);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .hero .location {
+            color: var(--anchovy);
+            margin-bottom: 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border: 2px solid var(--sphinx);
+            background: transparent;
+            color: var(--dusty-grey);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 500;
+        }
+
+        .btn:hover {
+            background: var(--sphinx);
+            color: var(--raven);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: var(--sphinx);
+            color: var(--raven);
+        }
+
+        .btn-primary:hover {
+            background: var(--dusty-grey);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(12, 10, 11, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+        }
+
+        nav a {
+            color: var(--dusty-grey);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--sphinx);
+        }
+
+        /* Section Styles */
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .section-dark {
+            background: var(--phantom-mist);
+            color: var(--dusty-grey);
+        }
+
+        .section-light {
+            background: var(--dusty-grey);
+            color: var(--raven);
+        }
+
+        h2 {
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: var(--sphinx);
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .highlights {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .highlights li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--sphinx);
+            font-weight: 500;
+        }
+
+        /* Experience Cards */
+        .experience-grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .experience-card {
+            background: rgba(204, 204, 209, 0.1);
+            padding: 2rem;
+            border-left: 4px solid var(--sphinx);
+            transition: transform 0.3s ease;
+        }
+
+        .experience-card:hover {
+            transform: translateX(10px);
+        }
+
+        .experience-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: var(--dusty-grey);
+        }
+
+        .experience-card .org {
+            color: var(--sphinx);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .experience-card .date {
+            color: var(--anchovy);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .experience-card ul {
+            margin-left: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .experience-card li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Education Section */
+        .education-card {
+            background: white;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .education-card h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--raven);
+        }
+
+        .education-card .degree {
+            color: var(--phantom-mist);
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .education-card .date {
+            color: var(--anchovy);
+            font-weight: 600;
+        }
+
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .skill-category {
+            background: rgba(12, 10, 11, 0.05);
+            padding: 2rem;
+            border-radius: 8px;
+        }
+
+        .skill-category h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--phantom-mist);
+        }
+
+        .skill-category ul {
+            list-style: none;
+        }
+
+        .skill-category li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--sphinx);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--raven);
+            color: var(--dusty-grey);
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            color: var(--dusty-grey);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--sphinx);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>JYOSIKA S</h1>
+            <p class="subtitle">Environmental Scientist & Climate Policy Advocate</p>
+            <p class="location">📍 Tirunelveli, Tamil Nadu, India</p>
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-primary">Get In Touch</a>
+                <a href="#experience" class="btn">View My Work</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section-light">
+        <h2>About Me</h2>
+        <div class="about-content fade-in">
+            <div>
+                <p class="about-text">
+                    Aspiring Environmental Scientist and Climate Policy Advocate with a multidisciplinary background in
+                    <strong>Behavioural Science, Data Science, and Sustainable Development</strong>.
+                </p>
+                <p class="about-text" style="margin-top: 1.5rem;">
+                    Proven track record of leadership through the <strong>Millennium Fellowship</strong> and technical
+                    expertise in <strong>Smart Water Management</strong>. Committed to advancing <strong>SDG 6 (Clean Water)</strong>
+                    and <strong>SDG 13 (Climate Action)</strong> through data-driven innovation and community-centric project design.
+                </p>
+            </div>
+            <div>
+                <ul class="highlights">
+                    <li>🎓 BSc Honours in Environmental Science & Sustainability</li>
+                    <li>🌍 Millennium Fellow (Round 2 Candidate)</li>
+                    <li>💧 Smart Water Management Expert</li>
+                    <li>📊 Data Science & AI Certified</li>
+                    <li>🌱 UPSHIFT Social Innovation Trained</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="section-dark">
+        <h2>Experience & Recognition</h2>
+        <div class="experience-grid fade-in">
+            <div class="experience-card">
+                <h3>Millennium Fellowship</h3>
+                <p class="org">MCN & United Nations Academic Impact</p>
+                <p class="date">2025 – 2026</p>
+                <ul>
+                    <li>Selected for the global fellowship to advance Sustainable Development Goals (SDGs) through campus-based initiatives</li>
+                    <li>Round 2 Candidate status</li>
+                </ul>
+            </div>
+
+            <div class="experience-card">
+                <h3>Smart Water Management Workshop</h3>
+                <p class="org">Indian Institute of Technology (IIT), Madras</p>
+                <p class="date">April 6 – 8, 2026</p>
+                <ul>
+                    <li>Selected via rigorous evaluation from 490 registrations for SPARC-sponsored hands-on workshop</li>
+                    <li>Focus: Integrating data science with water technology for sustainable resource management</li>
+                </ul>
+            </div>
+
+            <div class="experience-card">
+                <h3>Young Entrepreneurs' Bootcamp '25</h3>
+                <p class="org">BITS Pilani, Hyderabad Campus</p>
+                <p class="date">January 2025</p>
+                <ul>
+                    <li>Completed intensive 6-day program on technology-driven innovation and entrepreneurial ecosystem</li>
+                </ul>
+            </div>
+
+            <div class="experience-card">
+                <h3>UPSHIFT Programme</h3>
+                <p class="org">UNICEF & EDII-TN</p>
+                <p class="date">November 2024</p>
+                <ul>
+                    <li>Completed learning journey on UPSHIFT-based design processes for social innovation and 21st-century skills</li>
+                    <li>Recognized for contributions to the School Innovation Development Project (SIDP) 2024-2025</li>
+                </ul>
+            </div>
+
+            <div class="experience-card">
+                <h3>Puthulir Innovation Challenge</h3>
+                <p class="org">Anna University (Centre for Entrepreneurship Development)</p>
+                <p class="date">November 2024</p>
+                <ul>
+                    <li>Recognized for innovation and ideation excellence at the district level in Tamil Nadu</li>
+                </ul>
+            </div>
+
+            <div class="experience-card">
+                <h3>Behavioural Science for Climate Action</h3>
+                <p class="org">UN System Staff College (UNSSC) & UNFCCC</p>
+                <p class="date">2025</p>
+                <ul>
+                    <li>Certified in applying behavioural science frameworks to drive systemic climate action and environmental policy</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="education" class="section-light">
+        <h2>Education</h2>
+        <div class="fade-in">
+            <div class="education-card">
+                <h3>Azim Premji University, Bangalore</h3>
+                <p class="degree">BSc Honours in Environmental Science and Sustainability</p>
+                <p class="date">July 2026 – June 2030 (Expected)</p>
+                <ul>
+                    <li>Recipient of a Provisional Offer of Admission for the 2026 cohort</li>
+                    <li>Enrolled in a 4-year Honours programme providing rigorous research experience and liberal education</li>
+                    <li>Curriculum focus: Common Curriculum, Disciplinary Core, and Occupational Track (Minor) courses</li>
+                </ul>
+            </div>
+
+            <div class="education-card">
+                <h3>IIT Madras (Centre for Outreach and Digital Education)</h3>
+                <p class="degree">8-Week Certification: Introduction to Data Science and AI</p>
+                <p class="date">August 2025</p>
+                <ul>
+                    <li>Successfully completed intensive coursework in data analysis and artificial intelligence fundamentals</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="section-dark">
+        <h2>Core Competencies</h2>
+        <div class="skills-container fade-in">
+            <div class="skill-category">
+                <h3>Technical Skills</h3>
+                <ul>
+                    <li>Data Science Foundations</li>
+                    <li>AI Ethics</li>
+                    <li>Smart Water Management</li>
+                    <li>Systems Thinking</li>
+                </ul>
+            </div>
+
+            <div class="skill-category">
+                <h3>Methodology</h3>
+                <ul>
+                    <li>UPSHIFT Social Innovation</li>
+                    <li>Project Design</li>
+                    <li>Behavioural Insights</li>
+                    <li>Research & Analysis</li>
+                </ul>
+            </div>
+
+            <div class="skill-category">
+                <h3>UN Values</h3>
+                <ul>
+                    <li>Integrity</li>
+                    <li>Professionalism</li>
+                    <li>Respect for Diversity</li>
+                    <li>Sustainable Development</li>
+                </ul>
+            </div>
+
+            <div class="skill-category">
+                <h3>Languages</h3>
+                <ul>
+                    <li>English (Fluent)</li>
+                    <li>Tamil (Native)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <h2>Let's Connect</h2>
+        <p>Interested in collaboration or have a project in mind?</p>
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/jyosika-s-5b3020346/" target="_blank">LinkedIn</a>
+            <a href="mailto:jyosika3000@gmail.com">Email</a>
+        </div>
+        <p style="margin-top: 3rem; color: var(--anchovy);">© 2026 Jyosika S. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Fade in animations on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Active nav link
+        window.addEventListener('scroll', () => {
+            let current = '';
+            document.querySelectorAll('section').forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('nav a').forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href').substring(1) === current) {
+                    a.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
